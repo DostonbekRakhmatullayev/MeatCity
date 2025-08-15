@@ -30,30 +30,52 @@ const SausageShowcase = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left side - Sausage visual with actual images */}
+          {/* Left side - Sausage visual with multiple images */}
           <div className={`transform transition-all duration-1000 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'}`}>
             <div className="relative">
-              {/* Main sausage display with real image */}
-              <div className="bg-gradient-to-br from-meat-red/10 to-gold/10 rounded-3xl p-12 shadow-2xl backdrop-blur-sm">
+              {/* Main sausage display with real images */}
+              <div className="bg-gradient-to-br from-meat-red/10 to-gold/10 rounded-3xl p-8 sm:p-12 shadow-2xl backdrop-blur-sm">
                 <div className="relative">
-                  <div className="w-full rounded-2xl overflow-hidden shadow-xl relative">
+                  {/* Featured sausage image */}
+                  <div className="w-full rounded-2xl overflow-hidden shadow-xl relative mb-6">
                     <img 
                       src="https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png"
                       alt="Premium Kolbasa"
-                      className="w-full h-64 object-cover"
+                      className="w-full h-48 sm:h-64 object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
+                    <div className="absolute top-4 left-4 bg-meat-red text-white px-3 py-1 rounded-full text-sm font-bold">
+                      Premium
+                    </div>
+                  </div>
+                  
+                  {/* Additional sausage images grid */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="rounded-xl overflow-hidden shadow-lg">
+                      <img 
+                        src="https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png"
+                        alt="Kolbasa 2"
+                        className="w-full h-24 sm:h-32 object-cover hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="rounded-xl overflow-hidden shadow-lg">
+                      <img 
+                        src="https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png"
+                        alt="Kolbasa 3"
+                        className="w-full h-24 sm:h-32 object-cover hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
                   </div>
                   
                   {/* Steam effects */}
-                  <div className="absolute -top-8 left-1/4 opacity-60">
-                    <div className="w-1 h-12 bg-gradient-to-t from-white/40 to-transparent rounded-full animate-steam"></div>
+                  <div className="absolute -top-4 sm:-top-8 left-1/4 opacity-60">
+                    <div className="w-1 sm:w-1 h-8 sm:h-12 bg-gradient-to-t from-white/40 to-transparent rounded-full animate-steam"></div>
                   </div>
-                  <div className="absolute -top-6 left-1/2 opacity-40 delay-500">
-                    <div className="w-1 h-8 bg-gradient-to-t from-white/30 to-transparent rounded-full animate-steam"></div>
+                  <div className="absolute -top-3 sm:-top-6 left-1/2 opacity-40 delay-500">
+                    <div className="w-1 h-6 sm:h-8 bg-gradient-to-t from-white/30 to-transparent rounded-full animate-steam"></div>
                   </div>
-                  <div className="absolute -top-10 right-1/3 opacity-50 delay-1000">
-                    <div className="w-1 h-14 bg-gradient-to-t from-white/35 to-transparent rounded-full animate-steam"></div>
+                  <div className="absolute -top-6 sm:-top-10 right-1/3 opacity-50 delay-1000">
+                    <div className="w-1 h-10 sm:h-14 bg-gradient-to-t from-white/35 to-transparent rounded-full animate-steam"></div>
                   </div>
                 </div>
               </div>
