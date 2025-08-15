@@ -30,12 +30,24 @@ const ProductsSection = () => {
     window.open(`tel:${contactInfo.phone}`, '_self');
   };
 
-  // Sausage images for different categories
+  // Sausage images for different products
   const sausageImages = {
-    1: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png",
-    2: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png", 
-    3: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png",
-    4: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png"
+    // Dudlangan kolbasalar
+    101: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png",
+    102: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png",
+    103: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png",
+    // Sosiska va sardelka
+    201: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png",
+    202: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png",
+    203: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png",
+    // Ziravorli va achchiq
+    301: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png",
+    302: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png",
+    303: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png",
+    // Maxsus buyurtma
+    401: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png",
+    402: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png",
+    403: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png"
   };
 
   return (
