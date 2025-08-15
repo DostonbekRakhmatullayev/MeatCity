@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Knife, Sparkles } from "lucide-react";
+import { ChefHat, Sparkles } from "lucide-react";
 
 const CuttingScene = () => {
   const [isVisible, setIsVisible] = useState(false);
