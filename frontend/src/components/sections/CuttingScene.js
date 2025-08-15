@@ -33,7 +33,7 @@ const CuttingScene = () => {
           <div className={`transform transition-all duration-1000 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'}`}>
             <div className="space-y-6">
               <div className="inline-flex items-center space-x-2 px-4 py-2 bg-gold/20 rounded-full">
-                <Knife className="w-5 h-5 text-gold" />
+                <ChefHat className="w-5 h-5 text-gold" />
                 <span className="text-gold font-semibold">Kesish san'ati</span>
               </div>
 
