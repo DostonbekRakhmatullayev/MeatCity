@@ -3,6 +3,7 @@ import HeroSection from "./sections/HeroSection";
 import SausageShowcase from "./sections/SausageShowcase";
 import CuttingScene from "./sections/CuttingScene";
 import ProductsSection from "./sections/ProductsSection";
+import JourneySection from "./sections/JourneySection";
 import BrandStory from "./sections/BrandStory";
 import OrderSection from "./sections/OrderSection";
 import Header from "./layout/Header";
@@ -24,6 +25,7 @@ const HomePage = () => {
       <SausageShowcase />
       <CuttingScene />
       <ProductsSection />
+      <JourneySection />
       <BrandStory />
       <OrderSection />
       <Footer />

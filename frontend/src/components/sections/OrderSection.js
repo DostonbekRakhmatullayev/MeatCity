@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Phone, Clock, MapPin, Globe, Send, Star } from "lucide-react";
+import { Phone, Clock, MapPin, Mail, MessageSquare, Send } from "lucide-react";
 import { contactInfo } from "../../data/mockData";
 
 const OrderSection = () => {
@@ -42,158 +42,195 @@ const OrderSection = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-gradient-to-br from-meat-red to-red-800 relative overflow-hidden">
-      {/* Background animation */}
+    <section id="contact" className="section-padding bg-gradient-to-br from-white via-orange-50 to-yellow-50 relative overflow-hidden">
+      {/* Background decorations */}
       <div className="absolute inset-0 opacity-10">
-        <div className={`absolute top-1/4 right-1/4 w-64 h-64 bg-gold rounded-full transition-all duration-3000 ${isPulsing ? 'animate-pulse scale-110' : 'scale-100'}`}></div>
-        <div className={`absolute bottom-1/4 left-1/4 w-48 h-48 bg-white rounded-full transition-all duration-3000 delay-500 ${isPulsing ? 'animate-pulse scale-110' : 'scale-100'}`}></div>
-        <div className={`absolute top-1/2 left-1/2 w-32 h-32 bg-gold/50 rounded-full transition-all duration-3000 delay-1000 ${isPulsing ? 'animate-pulse scale-110' : 'scale-100'}`}></div>
-      </div>
-
-      {/* Floating sausage pieces */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className={`absolute top-10 left-10 w-16 h-4 bg-gold/20 rounded-full transition-all duration-1000 ${isVisible ? 'animate-float opacity-30' : 'opacity-0'}`}></div>
-        <div className={`absolute top-1/3 right-20 w-12 h-3 bg-white/20 rounded-full transition-all duration-1000 delay-300 ${isVisible ? 'animate-float opacity-30' : 'opacity-0'}`}></div>
-        <div className={`absolute bottom-20 left-1/4 w-20 h-5 bg-gold/20 rounded-full transition-all duration-1000 delay-700 ${isVisible ? 'animate-float opacity-30' : 'opacity-0'}`}></div>
-        <div className={`absolute bottom-1/3 right-10 w-14 h-4 bg-white/20 rounded-full transition-all duration-1000 delay-1000 ${isVisible ? 'animate-float opacity-30' : 'opacity-0'}`}></div>
+        <div className="absolute top-1/4 right-1/6 w-32 h-32 bg-orange-400 rounded-full animate-float"></div>
+        <div className="absolute bottom-1/4 left-1/6 w-24 h-24 bg-yellow-400 rounded-full animate-float delay-500"></div>
+        <div className="absolute top-3/4 right-1/3 w-16 h-16 bg-red-400 rounded-full animate-float delay-1000"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className={`text-center mb-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-            <div className="inline-flex items-center space-x-2 px-6 py-3 bg-white/10 backdrop-blur-sm rounded-full mb-6">
-              <Star className="w-6 h-6 text-gold fill-current" />
-              <span className="text-white font-semibold text-lg">Haqiqiy lazzatni hoziroq sinang!</span>
-              <Star className="w-6 h-6 text-gold fill-current" />
-            </div>
-
-            <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-              Buyurtma Berish
-            </h2>
-            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Eng mazali kolbasalar uchun bizga qo'ng'iroq qiling yoki ijtimoiy tarmoqlarda bog'laning
-            </p>
+        {/* Header */}
+        <div className={`text-center mb-12 transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+          <div className="inline-flex items-center space-x-2 px-6 py-3 bg-orange-500 text-white rounded-full mb-6 font-semibold">
+            <MessageSquare className="w-5 h-5" />
+            <span>Biz bilan Bog'lanish</span>
           </div>
 
-          {/* Contact Cards */}
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            {/* Phone Card */}
-            <Card className={`bg-white/10 backdrop-blur-md border-white/20 hover-lift transform transition-all duration-1000 delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center space-x-3 text-white text-xl">
-                  <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <span>Telefon qo'ng'irog'i</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">
+            Savollaringiz bo'lsa yoki buyurtma bermoxchi bo'lsangiz, biz bilan bog'laning. Har 
+            doim sizning xizmatingizdamiz!
+          </h2>
+        </div>
+
+        {/* Contact Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          {/* Address */}
+          <Card className={`bg-white shadow-lg border-0 hover-lift transform transition-all duration-1000 delay-200 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+            <CardHeader className="pb-4">
+              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <MapPin className="w-8 h-8 text-orange-500" />
+              </div>
+              <CardTitle className="text-center text-gray-800 text-xl">Manzil</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-gray-600 leading-relaxed">
+                Toshkent tuman Bo'zsuw ko'chasi Ferma ko'cha 2-uy
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Phone */}
+          <Card className={`bg-white shadow-lg border-0 hover-lift transform transition-all duration-1000 delay-400 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+            <CardHeader className="pb-4">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Phone className="w-8 h-8 text-green-500" />
+              </div>
+              <CardTitle className="text-center text-gray-800 text-xl">Telefon</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-gray-600 mb-4">+998 99 374 69 20</p>
+              <Button
+                onClick={handlePhoneCall}
+                className="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transform hover:scale-105 transition-all duration-200"
+              >
+                Qo'ng'iroq qilish
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Email */}
+          <Card className={`bg-white shadow-lg border-0 hover-lift transform transition-all duration-1000 delay-600 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+            <CardHeader className="pb-4">
+              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Mail className="w-8 h-8 text-pink-500" />
+              </div>
+              <CardTitle className="text-center text-gray-800 text-xl">Email</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-gray-600 leading-relaxed">
+                rahmatullajwwdoston@gmail.com
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Working Hours */}
+          <Card className={`bg-white shadow-lg border-0 hover-lift transform transition-all duration-1000 delay-800 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+            <CardHeader className="pb-4">
+              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Clock className="w-8 h-8 text-purple-500" />
+              </div>
+              <CardTitle className="text-center text-gray-800 text-xl">Ish vaqti</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <p className="text-gray-600">
+                Dushanba-Yakshanba: 08:00 - 20:00
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Contact Form and Social Media */}
+        <div className="grid lg:grid-cols-2 gap-12">
+          {/* Contact Form */}
+          <Card className={`bg-white shadow-xl border-0 transform transition-all duration-1000 delay-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+            <CardHeader>
+              <CardTitle className="text-2xl text-gray-800">Xabar Yuborish</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Ismingiz *</label>
+                  <input
+                    type="text"
+                    placeholder="Ismingizni kiriting"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Telefon *</label>
+                  <input
+                    type="tel"
+                    placeholder="+998 XX XXX XX XX"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input
+                  type="email"
+                  placeholder="email@example.com"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Xabar *</label>
+                <textarea
+                  placeholder="Xabaringizni yozing..."
+                  rows={4}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all resize-none"
+                ></textarea>
+              </div>
+              
+              <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 text-lg font-semibold rounded-lg transform hover:scale-105 transition-all duration-200">
+                <Send className="w-5 h-5 mr-2" />
+                Xabar Yuborish
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Social Media and Additional Info */}
+          <div className={`space-y-8 transform transition-all duration-1000 delay-1200 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+            {/* Social Media Card */}
+            <Card className="bg-orange-500 text-white shadow-xl border-0">
+              <CardHeader>
+                <CardTitle className="text-2xl text-white flex items-center">
+                  <Send className="w-6 h-6 mr-2" />
+                  Ijtimoiy tarmoqlarda
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-gold mb-2">{contactInfo.phone}</div>
-                  <div className="text-white/80 mb-4">24/7 buyurtmalar qabul qilinadi</div>
-                  <Button
-                    onClick={handlePhoneCall}
-                    size="lg"
-                    className={`w-full bg-gold hover:bg-gold/90 text-meat-red font-bold py-3 transform hover:scale-105 transition-all duration-300 ${isPulsing ? 'animate-pulse' : ''}`}
-                  >
-                    <Phone className="w-5 h-5 mr-2" />
-                    Hozir qo'ng'iroq qilish
-                  </Button>
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <Send className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-semibold">@meatcity_uz</p>
+                    <p className="text-white/80 text-sm">Telegram</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Instagram</p>
+                    <p className="text-white/80 text-sm">Facebook</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Online Contacts Card */}
-            <Card className={`bg-white/10 backdrop-blur-md border-white/20 hover-lift transform transition-all duration-1000 delay-500 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center space-x-3 text-white text-xl">
-                  <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
-                    <Send className="w-6 h-6 text-white" />
-                  </div>
-                  <span>Online bog'lanish</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <Button
-                  onClick={handleTelegram}
-                  variant="outline"
-                  className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 py-3"
-                >
-                  <Send className="w-4 h-4 mr-2" />
-                  Telegram: {contactInfo.social.telegram}
-                </Button>
-                
-                <Button
-                  onClick={handleInstagram}
-                  variant="outline"
-                  className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 py-3"
-                >
-                  <Globe className="w-4 h-4 mr-2" />
-                  Instagram: {contactInfo.social.instagram}
-                </Button>
-
-                <Button
-                  onClick={handleWebsite}
-                  variant="outline"
-                  className="w-full bg-white/10 border-white/30 text-white hover:bg-white/20 py-3"
-                >
-                  <Globe className="w-4 h-4 mr-2" />
-                  Sayt: {contactInfo.website}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Additional Info */}
-          <div className={`grid md:grid-cols-3 gap-6 transform transition-all duration-1000 delay-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-            <Card className="bg-white/10 backdrop-blur-md border-white/20 text-center">
-              <CardContent className="p-6">
-                <Clock className="w-8 h-8 text-gold mx-auto mb-3" />
-                <h4 className="font-semibold text-white mb-2">Ish vaqti</h4>
-                <p className="text-white/80 text-sm">
-                  Dushanba-Juma: {contactInfo.workingHours.weekdays}<br />
-                  Dam olish kunlari: {contactInfo.workingHours.weekend}
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/10 backdrop-blur-md border-white/20 text-center">
-              <CardContent className="p-6">
-                <MapPin className="w-8 h-8 text-gold mx-auto mb-3" />
-                <h4 className="font-semibold text-white mb-2">Manzil</h4>
-                <p className="text-white/80 text-sm">{contactInfo.address}</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/10 backdrop-blur-md border-white/20 text-center">
-              <CardContent className="p-6">
-                <Star className="w-8 h-8 text-gold mx-auto mb-3 fill-current" />
-                <h4 className="font-semibold text-white mb-2">Kafolat</h4>
-                <p className="text-white/80 text-sm">
-                  Sifat kafolati<br />
-                  Tez yetkazib berish
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Final CTA */}
-          <div className={`text-center mt-12 transform transition-all duration-1000 delay-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8">
+            {/* CTA Banner */}
+            <div className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 rounded-2xl p-8 text-center shadow-xl">
               <h3 className="text-2xl font-bold text-white mb-4">
-                🍖 Meat City - sizning premium kolbasa tanlovingiz! 🍖
+                🍖 Haqiqiy lazzatni hoziroq sinang! 🍖
               </h3>
-              <p className="text-white/90 mb-6">
-                Buyurtma berish uchun telefon qiling va o'zingizning sevimli ta'mingizni tanlang
+              <p className="text-white/90 mb-6 text-lg">
+                Premium sifatli kolbasalarimizni buyurtma qiling
               </p>
               <Button
                 onClick={handlePhoneCall}
                 size="lg"
-                className={`bg-gold hover:bg-gold/90 text-meat-red font-bold px-8 py-4 text-lg transform hover:scale-110 transition-all duration-300 ${isPulsing ? 'animate-pulse' : ''}`}
+                className={`bg-white text-orange-500 hover:bg-gray-100 font-bold px-8 py-4 text-lg transform hover:scale-110 transition-all duration-300 shadow-lg ${isPulsing ? 'animate-pulse' : ''}`}
               >
                 <Phone className="w-6 h-6 mr-2" />
-                {contactInfo.phone}
+                +998 99 374 69 20
               </Button>
             </div>
           </div>

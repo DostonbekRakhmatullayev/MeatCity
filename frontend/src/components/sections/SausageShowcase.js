@@ -30,15 +30,19 @@ const SausageShowcase = () => {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left side - Sausage visual */}
+          {/* Left side - Sausage visual with actual images */}
           <div className={`transform transition-all duration-1000 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'}`}>
             <div className="relative">
-              {/* Main sausage display */}
+              {/* Main sausage display with real image */}
               <div className="bg-gradient-to-br from-meat-red/10 to-gold/10 rounded-3xl p-12 shadow-2xl backdrop-blur-sm">
                 <div className="relative">
-                  <div className="w-full h-32 bg-gradient-to-r from-meat-red to-meat-red/80 rounded-full shadow-xl relative overflow-hidden">
+                  <div className="w-full rounded-2xl overflow-hidden shadow-xl relative">
+                    <img 
+                      src="https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png"
+                      alt="Premium Kolbasa"
+                      className="w-full h-64 object-cover"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
-                    <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-24 bg-gradient-to-r from-meat-red/90 to-meat-red rounded-full"></div>
                   </div>
                   
                   {/* Steam effects */}
