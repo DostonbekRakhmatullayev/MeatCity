@@ -103,12 +103,25 @@ const ProductsSection = () => {
                       style={{ transitionDelay: `${index * 100}ms` }}
                     >
                       {/* Product Image */}
-                      <div className="h-32 sm:h-40 lg:h-48 overflow-hidden bg-gray-100">
+                      <div className="h-40 sm:h-48 lg:h-56 overflow-hidden bg-gray-100 relative">
                         <img 
-                          src={sausageImages[category.id] || sausageImages[1]}
+                          src={sausageImages[product.id] || sausageImages[101]}
                           alt={product.name}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                         />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div className="absolute top-3 right-3">
+                          <div className="bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-md">
+                            <span className="text-2xl">{category.icon}</span>
+                          </div>
+                        </div>
+                        {product.inStock && (
+                          <div className="absolute bottom-3 left-3">
+                            <div className="bg-green-500/90 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                              Yangi tayyorlangan
+                            </div>
+                          </div>
+                        )}
                       </div>
                       
                       <CardHeader className={`bg-gradient-to-r ${category.color} text-white p-4 sm:p-6`}>
