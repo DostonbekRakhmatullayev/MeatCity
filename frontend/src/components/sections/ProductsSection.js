@@ -30,6 +30,14 @@ const ProductsSection = () => {
     window.open(`tel:${contactInfo.phone}`, '_self');
   };
 
+  // Sausage images for different categories
+  const sausageImages = {
+    1: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png",
+    2: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/qrvuub6m_image.png", 
+    3: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/yynv63nj_image.png",
+    4: "https://customer-assets.emergentagent.com/job_gourmet-sausage/artifacts/sxgtqanw_image.png"
+  };
+
   return (
     <section id="products" className="section-padding bg-gradient-to-br from-cream to-white relative overflow-hidden">
       {/* Background decoration */}
@@ -43,7 +51,7 @@ const ProductsSection = () => {
             <span className="text-2xl">🏆</span>
             <span className="text-meat-red font-semibold">Bizning assortiment</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-meat-red mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-meat-red mb-4">
             Premium mahsulotlar katalogi
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -59,11 +67,11 @@ const ProductsSection = () => {
                 <TabsTrigger
                   key={category.id}
                   value={category.id.toString()}
-                  className="flex flex-col sm:flex-row items-center space-x-2 p-4 rounded-xl data-[state=active]:bg-meat-red data-[state=active]:text-white transition-all duration-300"
+                  className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-2 p-3 sm:p-4 rounded-xl data-[state=active]:bg-meat-red data-[state=active]:text-white transition-all duration-300 text-xs sm:text-sm"
                 >
-                  <span className="text-2xl mb-1 sm:mb-0">{category.icon}</span>
+                  <span className="text-lg sm:text-2xl">{category.icon}</span>
                   <div className="text-center sm:text-left">
-                    <div className="font-semibold text-sm">{category.name}</div>
+                    <div className="font-semibold">{category.name}</div>
                     <div className="text-xs opacity-70 hidden sm:block">{category.description}</div>
                   </div>
                 </TabsTrigger>
@@ -73,7 +81,7 @@ const ProductsSection = () => {
             {/* Category Content */}
             {productCategories.map((category) => (
               <TabsContent key={category.id} value={category.id.toString()} className="mt-8">
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {category.products.map((product, index) => (
                     <Card
                       key={product.id}
@@ -82,31 +90,40 @@ const ProductsSection = () => {
                       }`}
                       style={{ transitionDelay: `${index * 100}ms` }}
                     >
-                      <CardHeader className={`bg-gradient-to-r ${category.color} text-white p-6`}>
+                      {/* Product Image */}
+                      <div className="h-32 sm:h-40 lg:h-48 overflow-hidden bg-gray-100">
+                        <img 
+                          src={sausageImages[category.id] || sausageImages[1]}
+                          alt={product.name}
+                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      
+                      <CardHeader className={`bg-gradient-to-r ${category.color} text-white p-4 sm:p-6`}>
                         <div className="flex items-center justify-between">
-                          <CardTitle className="text-xl font-bold">{product.name}</CardTitle>
+                          <CardTitle className="text-lg sm:text-xl font-bold">{product.name}</CardTitle>
                           <div className="flex items-center space-x-2">
                             {product.inStock ? (
-                              <CheckCircle className="w-5 h-5 text-green-300" />
+                              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-300" />
                             ) : (
-                              <XCircle className="w-5 h-5 text-red-300" />
+                              <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-300" />
                             )}
                           </div>
                         </div>
-                        <CardDescription className="text-white/90 text-base">
+                        <CardDescription className="text-white/90 text-sm sm:text-base">
                           {product.description}
                         </CardDescription>
                       </CardHeader>
                       
-                      <CardContent className="p-6 space-y-4">
+                      <CardContent className="p-4 sm:p-6 space-y-4">
                         <div className="flex items-center justify-between">
                           <div>
-                            <div className="text-2xl font-bold text-meat-red">{product.price}</div>
+                            <div className="text-xl sm:text-2xl font-bold text-meat-red">{product.price}</div>
                             <div className="text-sm text-gray-500">{product.weight}</div>
                           </div>
                           <Badge
                             variant={product.inStock ? "default" : "secondary"}
-                            className={`${
+                            className={`text-xs sm:text-sm ${
                               product.inStock 
                                 ? "bg-green-100 text-green-800 hover:bg-green-200" 
                                 : "bg-gray-100 text-gray-600"
@@ -117,7 +134,7 @@ const ProductsSection = () => {
                         </div>
 
                         <div className="space-y-2">
-                          <h5 className="font-semibold text-gray-800">Tarkibi:</h5>
+                          <h5 className="font-semibold text-gray-800 text-sm sm:text-base">Tarkibi:</h5>
                           <div className="flex flex-wrap gap-1">
                             {product.ingredients.map((ingredient, idx) => (
                               <Badge key={idx} variant="outline" className="text-xs">
@@ -130,7 +147,7 @@ const ProductsSection = () => {
                         <Button
                           onClick={handleOrderCall}
                           disabled={!product.inStock}
-                          className={`w-full py-3 font-semibold transition-all duration-300 ${
+                          className={`w-full py-2 sm:py-3 font-semibold transition-all duration-300 text-sm sm:text-base ${
                             product.inStock
                               ? "bg-meat-red hover:bg-meat-red/90 text-white hover:scale-105"
                               : "bg-gray-300 text-gray-500 cursor-not-allowed"
@@ -145,10 +162,10 @@ const ProductsSection = () => {
                 </div>
 
                 {/* Category Info */}
-                <div className="mt-12 text-center bg-white/50 backdrop-blur-sm rounded-2xl p-8">
+                <div className="mt-8 sm:mt-12 text-center bg-white/50 backdrop-blur-sm rounded-2xl p-6 sm:p-8">
                   <div className="flex items-center justify-center space-x-2 mb-4">
-                    <Clock className="w-5 h-5 text-meat-red" />
-                    <span className="text-gray-700 font-medium">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-meat-red" />
+                    <span className="text-gray-700 font-medium text-sm sm:text-base">
                       Buyurtmalar: {contactInfo.workingHours.weekdays} (Dushanba-Juma)
                     </span>
                   </div>
